@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STADVDB MCO2 – Distributed Database</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Distributed Transactions DB <span id="self"></span></h1>
+  <nav>
+    <button data-tab="cluster" class="active">Cluster</button>
+    <button data-tab="data">Data</button>
+    <button data-tab="concurrency">Concurrency</button>
+    <button data-tab="failure">Failure &amp; Recovery</button>
+    <button data-tab="tests">Test Runner</button>
+  </nav>
+</header>
+
+<main>
+<section id="cluster" class="tab active">
+  <div id="nodes" class="cards"></div>
+  <p id="fragcheck"></p>
+  <div class="row">
+    <button id="btnRecover">Run recovery now</button>
+    <label>Replication log of node <select id="logNode"><option>1</option><option>2</option><option>3</option></select></label>
+  </div>
+  <table id="logs"></table>
+</section>
+
+<section id="data" class="tab">
+  <div class="row">
+    <label>Read from <select id="readNode"><option value="">Transparent (auto)</option><option value="1">Node 1</option><option value="2">Node 2</option><option value="3">Node 3</option></select></label>
+    <label>account_id <input id="fAccount" type="number" style="width:100px"></label>
+    <button id="btnLoad">Load rows</button>
+    <span id="servedBy" class="muted"></span>
+  </div>
+  <table id="rows"></table>
+  <h3>Insert / Update / Delete</h3>
+  <div class="row form">
+    <input id="wId" placeholder="trans_id (update/delete)">
+    <input id="wAccount" placeholder="account_id (insert)">
+    <input id="wDate" type="date">
+    <input id="wType" placeholder="trans_type">
+    <input id="wAmount" placeholder="amount">
+    <label>at <select id="wOrigin"><option value="">auto</option><option>1</option><option>2</option><option>3</option></select></label>
+    <button data-op="INSERT">Insert</button><button data-op="UPDATE">Update</button><button data-op="DELETE" class="danger">Delete</button>
+  </div>
+  <pre id="writeOut"></pre>
+</section>
+
+<section id="concurrency" class="tab">
+  <div class="row">
+    <label>Case <select id="cCase">
+      <option value="1">#1 Concurrent reads</option>
+      <option value="2">#2 One write + concurrent reads</option>
+      <option value="3">#3 Concurrent writes</option></select></label>
+    <label>Write op <select id="cOp"><option>UPDATE</option><option>DELETE</option></select></label>
+    <label>Isolation <select id="cIso"></select></label>
+    <label>trans_id <input id="cId" placeholder="random" style="width:110px"></label>
+    <label>Fragment <select id="cFrag"><option>2</option><option>3</option></select></label>
+    <label>Delay ms <input id="cDelay" value="1500" style="width:70px"></label>
+    <button id="btnConc">Run</button>
+  </div>
+  <div id="concOut"></div>
+</section>
+
+<section id="failure" class="tab">
+  <div class="row">
+    <label>Fragment node <select id="fFrag"><option>2</option><option>3</option></select></label>
+    <button data-fcase="1">Case 1: Central fails during replication</button>
+    <button data-fcase="2">Case 2: Central recovers</button>
+    <button data-fcase="3">Case 3: Fragment fails during replication</button>
+    <button data-fcase="4">Case 4: Fragment recovers</button>
+  </div>
+  <div id="failOut"></div>
+</section>
+
+<section id="tests" class="tab">
+  <div class="row">
+    <label>Runs per case <input id="tRuns" value="3" style="width:50px"></label>
+    <button id="btnTests">Run all test cases</button>
+    <button id="btnCsv" disabled>Download results (JSON)</button>
+    <span id="tStatus" class="muted"></span>
+  </div>
+  <div id="testOut"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

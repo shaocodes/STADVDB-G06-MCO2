@@ -1,0 +1,20 @@
+{
+  "name": "stadvdb-mco2-ddb",
+  "version": "1.0.0",
+  "description": "3-node distributed database (PostgreSQL) with custom replication, concurrency control and recovery",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "load": "node scripts/load-data.js",
+    "test-cases": "node scripts/run-tests.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0",
+    "pg": "^8.13.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,16 @@
+# Local development only: 3 PostgreSQL nodes on one PC.
+# The real deployment uses 3 Render Postgres databases.
+# Local .env:  NODE1_URL=postgresql://mco2:mco2pass@localhost:5433/mco2  (5434, 5435 for nodes 2, 3)
+services:
+  node1:
+    image: postgres:16
+    environment: { POSTGRES_USER: mco2, POSTGRES_PASSWORD: mco2pass, POSTGRES_DB: mco2 }
+    ports: ["5433:5432"]
+  node2:
+    image: postgres:16
+    environment: { POSTGRES_USER: mco2, POSTGRES_PASSWORD: mco2pass, POSTGRES_DB: mco2 }
+    ports: ["5434:5432"]
+  node3:
+    image: postgres:16
+    environment: { POSTGRES_USER: mco2, POSTGRES_PASSWORD: mco2pass, POSTGRES_DB: mco2 }
+    ports: ["5435:5432"]

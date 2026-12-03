@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:#f5f6f8;color:#1d2330}
+header{background:#1d2330;color:#fff;padding:12px 20px}header h1{margin:0 0 8px;font-size:18px}#self{font-weight:400;color:#9fb3ff}
+nav button{background:none;border:0;color:#c9d1e3;padding:6px 12px;cursor:pointer;border-radius:6px}nav button.active,nav button:hover{background:#3a4560;color:#fff}
+main{padding:20px;max-width:1400px;margin:auto}.tab{display:none}.tab.active{display:block}
+.cards{display:flex;gap:14px;flex-wrap:wrap}.card{background:#fff;border-radius:10px;padding:14px 18px;min-width:240px;box-shadow:0 1px 3px #0002;border-top:4px solid #2e9e5b}
+.card.down{border-top-color:#d33}.card h3{margin:0 0 6px}.big{font-size:22px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button{background:#3554d1;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}button:hover{background:#2944b3}button:disabled{opacity:.5}
+button.danger{background:#c33}button.ghost{background:#e2e6ef;color:#1d2330}
+input,select{padding:6px 8px;border:1px solid #c8cdd8;border-radius:6px;background:#fff}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0;font-size:13px}th,td{border-bottom:1px solid #e4e7ee;padding:5px 8px;text-align:left}th{background:#eef1f7}
+.ok{color:#1d8a4d;font-weight:600}.bad{color:#c33;font-weight:600}.muted{color:#6b7280}
+pre{background:#1d2330;color:#d7e0f5;padding:12px;border-radius:8px;overflow:auto;max-height:420px;font-size:12px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e2e6ef}
+.verdict{font-size:16px;margin:10px 0;padding:10px;border-radius:8px;background:#fff}
+.ev-commit,.ev-replicated,.ev-replayed{color:#1d8a4d}.ev-abort,.ev-replication_pending,.ev-node_failed{color:#c33}.ev-lock_wait{color:#a66b00}

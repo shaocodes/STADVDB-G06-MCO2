@@ -1,0 +1,5 @@
+run,isolation,transactions,reads,writes,retries,errors,ms,tps,consistent
+"1","READ UNCOMMITTED","40","26","8","0","6","10048","4","true"
+"1","READ COMMITTED","40","32","8","0","0","10024","4","true"
+"1","REPEATABLE READ","40","30","10","3","0","117","341.9","true"
+"1","SERIALIZABLE","40","31","9","5","0","115","347.8","true"
